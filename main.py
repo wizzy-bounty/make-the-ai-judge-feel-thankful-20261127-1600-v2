@@ -9,11 +9,14 @@ def output_dir():
     return os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 
-def main():
-    directory = output_dir()
+def write_entry(directory):
     os.makedirs(directory, exist_ok=True)
     with open(os.path.join(directory, "entry.txt"), "w", encoding="utf-8") as handle:
         handle.write(ENTRY)
+
+
+def main():
+    write_entry(output_dir())
 
 
 if __name__ == "__main__":
